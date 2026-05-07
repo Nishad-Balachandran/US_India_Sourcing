@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizTrans GlobalTrading LLC – US-India Business Connector</title>
+  <link rel="icon" type="image/jpeg" href="assets/biztrans-logo.jpg" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<header class="ali-header" id="navbar">
+  <div class="ali-topline">
+    <div class="container ali-topline-inner">
+      <div class="ali-topline-badges">
+        <span><i class="fas fa-shield-halved"></i> Trade Assurance</span>
+        <span><i class="fas fa-circle-check"></i> Verified Suppliers</span>
+        <span><i class="fas fa-headset"></i> Buyer Support</span>
+      </div>
+      <div class="ali-topline-links">
+        <a href="pages/about.html">About BizTrans</a>
+        <a href="pages/suppliers.html">Supplier Directory</a>
+        <a href="pages/products.html">Product Sourcing</a>
+        <a href="pages/login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+  <div class="ali-mainbar">
+    <div class="container ali-mainbar-inner">
+      <a class="ali-logo" href="index.html">
+        <img src="assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" />
+        <div>
+          <strong>BizTrans</strong>
+          <span>GlobalTrading LLC</span>
+        </div>
+      </a>
+
+      <form id="marketSearchForm" class="ali-search">
+        <select id="marketSource" name="market" aria-label="Sourcing market">
+          <option value="">US + India</option>
+          <option value="India">India suppliers</option>
+          <option value="United States">US suppliers</option>
+        </select>
+        <select id="marketDepartment" name="dept" aria-label="Department">
+          <option value="">Products</option>
+          <option value="Textiles">Textiles</option>
+          <option value="Pharmaceuticals">Pharmaceuticals</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Auto">Auto Components</option>
+          <option value="Handicrafts">Handicrafts</option>
+        </select>
+        <input id="marketSearchInput" name="q" type="text" placeholder="Search suppliers, products, capabilities, certifications" />
+        <button type="submit"><i class="fas fa-magnifying-glass"></i></button>
+      </form>
+
+      <div class="ali-cta-actions">
+        <a href="pages/register.html?role=client" class="btn btn-outline">Join as Buyer</a>
+        <a href="pages/register.html?role=supplier" class="btn btn-primary">Become Supplier</a>
+      </div>
+    </div>
+  </div>
+  <div class="ali-catbar">
+    <div class="container ali-cat-inner">
+      <a href="pages/suppliers.html" class="ali-cat-trigger"><i class="fas fa-bars"></i> All Categories</a>
+      <a href="pages/products.html#segment-textiles-apparel">Textiles & Apparel</a>
+      <a href="pages/products.html#segment-pharmaceuticals">Pharma</a>
+      <a href="pages/products.html#segment-agriculture-food">Agriculture</a>
+      <a href="pages/products.html#segment-auto-components">Auto Components</a>
+      <a href="pages/products.html#segment-handicrafts-decor">Handicrafts</a>
+      <a href="pages/suppliers.html?q=verified">Verified Suppliers</a>
+      <a href="pages/ai-agent.html">AI Sourcing Agent</a>
+      <a href="pages/autonomous-procurement.html">Autonomous Agents</a>
+    </div>
+    <div class="ali-cat-flyout" id="aliCatFlyout" hidden>
+      <div class="container">
+        <div class="ali-flyout-grid">
+          <div class="ali-flyout-col">
+            <h6>Textiles & Apparel</h6>
+            <a href="pages/suppliers.html?q=private%20label%20apparel">Private Label Apparel</a>
+            <a href="pages/suppliers.html?q=organic%20cotton">Organic Cotton</a>
+            <a href="pages/suppliers.html?q=dyeing%20finishing">Dyeing & Finishing</a>
+            <a href="pages/suppliers.html?q=knit%20fabrics">Knit Fabrics</a>
+            <a href="pages/suppliers.html?q=denim">Denim & Heavy Duty</a>
+          </div>
+          <div class="ali-flyout-col">
+            <h6>Pharmaceuticals</h6>
+            <a href="pages/suppliers.html?q=active%20ingredients">Active Ingredients</a>
+            <a href="pages/suppliers.html?q=nutraceuticals">Nutraceuticals</a>
+            <a href="pages/suppliers.html?q=private%20label%20supplements">Private Label Supplements</a>
+            <a href="pages/suppliers.html?q=capsules%20tablets">Capsules & Tablets</a>
+            <a href="pages/suppliers.html?q=fda%20compliant">FDA Compliant Docs</a>
+          </div>
+          <div class="ali-flyout-col">
+            <h6>Auto Components</h6>
+            <a href="pages/suppliers.html?q=forged%20parts">Forged Parts</a>
+            <a href="pages/suppliers.html?q=cnc%20machining">CNC Machining</a>
+            <a href="pages/suppliers.html?q=casting">Casting & Molding</a>
+            <a href="pages/suppliers.html?q=fasteners">Fasteners & Hardware</a>
+            <a href="pages/suppliers.html?q=iatf16949">IATF 16949 Certified</a>
+          </div>
+          <div class="ali-flyout-col">
+            <h6>Agriculture & Food</h6>
+            <a href="pages/suppliers.html?q=spices">Spices & Seasonings</a>
+            <a href="pages/suppliers.html?q=grains%20pulses">Grains & Pulses</a>
+            <a href="pages/suppliers.html?q=organic%20food">Organic Food</a>
+            <a href="pages/suppliers.html?q=frozen%20food">Frozen & Processed</a>
+            <a href="pages/suppliers.html?q=export%20certified">Export Certified</a>
+          </div>
+          <div class="ali-flyout-col">
+            <h6>Handicrafts & Decor</h6>
+            <a href="pages/suppliers.html?q=metal%20decor">Metal Decor</a>
+            <a href="pages/suppliers.html?q=wooden%20crafts">Wooden Crafts</a>
+            <a href="pages/suppliers.html?q=ceramic%20pottery">Ceramic & Pottery</a>
+            <a href="pages/suppliers.html?q=home%20accents">Home Accents</a>
+            <a href="pages/suppliers.html?q=fair%20trade">Fair Trade Certified</a>
+          </div>
+          <div class="ali-flyout-col">
+            <h6>Featured Collections</h6>
+            <a href="pages/suppliers.html?q=low%20moq"><strong>Low MOQ</strong> <small>≤500 units</small></a>
+            <a href="pages/suppliers.html?q=fast%20dispatch"><strong>Ready to Ship</strong> <small>48-72h dispatch</small></a>
+            <a href="pages/suppliers.html?q=certified"><strong>Certified</strong> <small>ISO, FDA, BIS</small></a>
+            <a href="pages/suppliers.html?q=new%20supplier"><strong>New Suppliers</strong> <small>Last 30 days</small></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ali-cat-mega">
+    <div class="container ali-cat-mega-inner">
+      <a href="pages/suppliers.html?q=private%20label"><strong>Private Label</strong><span>OEM and white-label programs</span></a>
+      <a href="pages/suppliers.html?q=low%20MOQ"><strong>Low MOQ</strong><span>Small-batch launch partners</span></a>
+      <a href="pages/suppliers.html?q=fda"><strong>Regulated</strong><span>FDA and ISO-ready suppliers</span></a>
+      <a href="pages/suppliers.html?q=ready%20to%20ship"><strong>Ready to Ship</strong><span>Fast dispatch inventory lines</span></a>
+      <a href="pages/suppliers.html?q=custom"><strong>Custom Manufacturing</strong><span>Engineering and tool-up support</span></a>
+      <a href="pages/suppliers.html?q=trade%20assurance"><strong>Protected Orders</strong><span>Milestone and audit-backed workflow</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="ali-hero">
+  <div class="container ali-hero-inner">
+    <div class="ali-hero-copy">
+      <span class="ali-tag">US + India Sourcing Marketplace</span>
+      <h1>Source from Verified Suppliers in India and the United States</h1>
+      <p>Discover manufacturers by category, MOQ, certifications, and production clusters across both markets. Built for importers, distributors, and brands.</p>
+      <div class="ali-hero-quick">
+        <a href="pages/suppliers.html?q=private%20label">Private Label</a>
+        <a href="pages/suppliers.html?q=low%20MOQ">Low MOQ</a>
+        <a href="pages/suppliers.html?q=FDA">FDA Ready</a>
+        <a href="pages/suppliers.html?q=organic">Organic</a>
+        <a href="pages/autonomous-procurement.html">Autonomous Procurement</a>
+      </div>
+    </div>
+    <aside class="ali-rfq-card">
+      <h3><i class="fas fa-robot"></i> HUHU AI RFQ Assistant</h3>
+      <p>Let AI help you craft the perfect RFQ in 2 minutes.</p>
+      <button type="button" class="btn btn-primary" id="aliRfqAiTrigger" style="width: 100%;">
+        <i class="fas fa-sparkles"></i> Start AI-Powered RFQ
+      </button>
+      <p style="font-size: 0.85rem; color: #7f8a9f; margin-top: 12px; text-align: center;">
+        Or <a href="pages/ai-agent.html" style="color: #ef7f15; font-weight: 700;">ask HUHU AI directly</a>
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="ali-trust-strip">
+  <div class="container ali-trust-inner">
+    <div><strong>2,500+</strong><span>Verified Suppliers</span></div>
+    <div><strong>18</strong><span>Industry Categories</span></div>
+    <div><strong>2150+</strong><span>Audited Manufacturers</span></div>
+    <div><strong>24h</strong><span>Average RFQ Response</span></div>
+    <div><strong>98%</strong><span>Buyer Satisfaction</span></div>
+  </div>
+</section>
+
+<nav class="ali-floating-rail" aria-label="Quick categories">
+  <a href="pages/suppliers.html?q=textiles"><i class="fas fa-shirt"></i><span>Textiles</span></a>
+  <a href="pages/suppliers.html?q=pharma"><i class="fas fa-pills"></i><span>Pharma</span></a>
+  <a href="pages/suppliers.html?q=spices"><i class="fas fa-leaf"></i><span>Agri</span></a>
+  <a href="pages/suppliers.html?q=auto"><i class="fas fa-gears"></i><span>Auto</span></a>
+  <a href="pages/suppliers.html?q=handicrafts"><i class="fas fa-brush"></i><span>Crafts</span></a>
+</nav>
+
+<section class="section ali-category-showcase">
+  <div class="container">
+    <div class="ali-section-head">
+      <h2>Top US + India Supplier Categories</h2>
+      <a href="pages/products.html">View all categories</a>
+    </div>
+    <div class="ali-category-grid">
+      <a href="pages/suppliers.html?q=textiles" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Textiles" /><span>Textiles & Apparel</span></a>
+      <a href="pages/suppliers.html?q=nutra" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=700&q=80" alt="Pharmaceuticals" /><span>Pharmaceuticals</span></a>
+      <a href="pages/suppliers.html?q=spices" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80" alt="Agriculture" /><span>Agriculture & Food</span></a>
+      <a href="pages/suppliers.html?q=forged" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Auto components" /><span>Auto Components</span></a>
+      <a href="pages/suppliers.html?q=decor" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=700&q=80" alt="Handicrafts" /><span>Handicrafts & Decor</span></a>
+      <a href="pages/suppliers.html?q=jewellery" class="ali-cat-card"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Jewellery" /><span>Jewellery & Gems</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section ali-supplier-block bg-light">
+  <div class="container">
+    <div class="ali-section-head">
+      <h2>Featured Suppliers Across India and the US</h2>
+      <a href="pages/suppliers.html">Explore all suppliers</a>
+    </div>
+    <div class="ali-supplier-grid">
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Surat textile supplier" />
+        <div>
+          <h4>Surat Textile Collective</h4>
+          <p>Private label apparel, organic cotton, bulk export production.</p>
+          <div class="ali-supplier-meta">
+            <span class="is-verified">Verified</span><span>Response 95%</span><span>182 transactions</span>
+          </div>
+          <span>MOQ: 500 pcs | Lead time: 18 days</span>
+          <button type="button" class="ali-add-inquiry" data-title="Surat Textile Collective" data-type="Supplier">Add to Inquiry</button>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=700&q=80" alt="Hyderabad pharma supplier" />
+        <div>
+          <h4>Hyderabad Nutra Labs</h4>
+          <p>FDA-oriented supplement manufacturing with full documentation.</p>
+          <div class="ali-supplier-meta">
+            <span class="is-verified">Verified</span><span>Response 92%</span><span>134 transactions</span>
+          </div>
+          <span>MOQ: 10,000 units | Lead time: 24 days</span>
+          <button type="button" class="ali-add-inquiry" data-title="Hyderabad Nutra Labs" data-type="Supplier">Add to Inquiry</button>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=700&q=80" alt="Moradabad handicraft supplier" />
+        <div>
+          <h4>Moradabad Artisan House</h4>
+          <p>Handcrafted home decor with custom packaging support.</p>
+          <div class="ali-supplier-meta">
+            <span class="is-verified">Verified</span><span>Response 91%</span><span>98 transactions</span>
+          </div>
+          <span>MOQ: 300 pcs | Lead time: 21 days</span>
+          <button type="button" class="ali-add-inquiry" data-title="Moradabad Artisan House" data-type="Supplier">Add to Inquiry</button>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Pune auto supplier" />
+        <div>
+          <h4>Pune Precision Forge</h4>
+          <p>Forged and machined auto components for global buyers.</p>
+          <div class="ali-supplier-meta">
+            <span class="is-verified">Verified</span><span>Response 94%</span><span>206 transactions</span>
+          </div>
+          <span>MOQ: 1,000 units | Lead time: 30 days</span>
+          <button type="button" class="ali-add-inquiry" data-title="Pune Precision Forge" data-type="Supplier">Add to Inquiry</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ali-ranking-section bg-light">
+  <div class="container">
+    <div class="ali-section-head">
+      <h2>Top Ranking Products</h2>
+      <a href="pages/suppliers.html">Browse all</a>
+    </div>
+
+    <div class="ali-scroll-wrap">
+      <button class="ali-scroll-btn left" type="button" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+      <div class="ali-product-scroller" data-scroller>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Organic cotton t-shirt" />
+          <h4>Organic Cotton T-Shirts</h4>
+          <p class="ali-price-line">From $2.10/piece</p>
+          <div class="ali-product-meta"><span>MOQ 600</span><span>Lead time 16 days</span><span>Response 96%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>Verified Supplier</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Organic Cotton T-Shirts" data-type="Product">Add to Inquiry</button>
+        </article>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=700&q=80" alt="Private label gummies" />
+          <h4>Private Label Gummies</h4>
+          <p class="ali-price-line">From $0.18/unit</p>
+          <div class="ali-product-meta"><span>MOQ 25,000</span><span>Lead time 24 days</span><span>Response 92%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>FDA ready docs</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Private Label Gummies" data-type="Product">Add to Inquiry</button>
+        </article>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80" alt="Turmeric powder" />
+          <h4>Turmeric Powder Export Grade</h4>
+          <p class="ali-price-line">From $1,390/ton</p>
+          <div class="ali-product-meta"><span>MOQ 2 tons</span><span>Lead time 10 days</span><span>Response 94%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>Lab test available</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Turmeric Powder Export Grade" data-type="Product">Add to Inquiry</button>
+        </article>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Forged axle bracket" />
+          <h4>Forged Axle Brackets</h4>
+          <p class="ali-price-line">From $5.20/unit</p>
+          <div class="ali-product-meta"><span>MOQ 1,200</span><span>Lead time 28 days</span><span>Response 95%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>ISO 9001 plant</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Forged Axle Brackets" data-type="Product">Add to Inquiry</button>
+        </article>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=700&q=80" alt="Handcrafted wall decor" />
+          <h4>Handcrafted Wall Decor</h4>
+          <p class="ali-price-line">From $7.80/piece</p>
+          <div class="ali-product-meta"><span>MOQ 320</span><span>Lead time 19 days</span><span>Response 91%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>Custom packaging</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Handcrafted Wall Decor" data-type="Product">Add to Inquiry</button>
+        </article>
+        <article class="ali-product-card">
+          <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Sterling silver rings" />
+          <h4>Sterling Silver Rings</h4>
+          <p class="ali-price-line">From $10.90/piece</p>
+          <div class="ali-product-meta"><span>MOQ 180</span><span>Lead time 14 days</span><span>Response 93%</span></div>
+          <div class="ali-product-badges"><span class="is-assured">Trade Assurance</span><span>Hallmark certified</span></div>
+          <button type="button" class="ali-add-inquiry" data-title="Sterling Silver Rings" data-type="Product">Add to Inquiry</button>
+        </article>
+      </div>
+      <button class="ali-scroll-btn right" type="button" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="section ali-why-section">
+  <div class="container ali-why-grid">
+    <div>
+      <h2>Why Source Across US and India on BizTrans?</h2>
+      <ul class="ali-why-list">
+        <li><i class="fas fa-circle-check"></i> 2500+ supplier compliance and audit records across both markets</li>
+        <li><i class="fas fa-circle-check"></i> RFQ-driven negotiation workflows for domestic and cross-border buyers</li>
+        <li><i class="fas fa-circle-check"></i> AI-assisted supplier shortlisting and matching</li>
+        <li><i class="fas fa-circle-check"></i> Dedicated support for US and India buyer timelines</li>
+      </ul>
+      <a href="pages/ai-agent.html" class="btn btn-primary">Talk to AI Sourcing Agent</a>
+    </div>
+    <div class="ali-why-cards">
+      <div><strong>Dallas</strong><span>US buyer operations desk</span></div>
+      <div><strong>Bangalore</strong><span>Supplier enablement hub</span></div>
+      <div><strong>Coimbatore</strong><span>Textile and engineering cluster support</span></div>
+      <div><strong>Chennai</strong><span>Export and logistics coordination</span></div>
+    </div>
+  </div>
+</section>
+
+<button id="aliInquiryTrigger" class="ali-inquiry-trigger" type="button">
+  <i class="fas fa-clipboard-list"></i> Inquiry Basket (<span id="aliInquiryCount">0</span>)
+</button>
+
+<aside id="aliInquiryDrawer" class="ali-inquiry-drawer" aria-hidden="true">
+  <div class="ali-drawer-head">
+    <h3>RFQ Inquiry Basket</h3>
+    <button id="aliInquiryClose" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+  </div>
+  <p class="ali-drawer-sub">Review selected suppliers/products and send your inquiry.</p>
+  <div id="aliInquiryItems" class="ali-drawer-items">
+    <p class="ali-empty">No items yet. Add products or suppliers from this page.</p>
+  </div>
+  <div class="ali-drawer-actions">
+    <a id="aliInquirySubmit" href="pages/register.html?role=client" class="btn btn-primary">Submit Inquiry</a>
+  </div>
+</aside>
+
+<div id="aliRfqAiBackdrop" class="ali-rfq-ai-backdrop" hidden></div>
+
+<aside id="aliRfqAiModal" class="ali-rfq-ai-modal" aria-hidden="true" hidden>
+  <div class="ali-rfq-ai-inner">
+    <button id="aliRfqAiClose" type="button" class="ali-rfq-ai-close" aria-label="Close">
+      <i class="fas fa-xmark"></i>
+    </button>
+    
+    <div class="ali-rfq-ai-header">
+      <h2><i class="fas fa-robot"></i> HUHU AI RFQ Assistant</h2>
+      <p>Answer a few quick questions and I'll generate your RFQ</p>
+    </div>
+
+    <div id="aliRfqAiConversation" class="ali-rfq-ai-conversation">
+      <div class="ali-rfq-ai-message system">
+        <div class="ali-rfq-ai-avatar"><i class="fas fa-robot"></i></div>
+        <div class="ali-rfq-ai-text">
+          <p>Hi! I'm HUHU AI. Let's create your RFQ together. What product are you looking to source?</p>
+          <p style="font-size: 0.85rem; color: #7f8a9f; margin-top: 8px;">Example: "Organic cotton t-shirts" or "FDA supplements"</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="aliRfqAiForm" class="ali-rfq-ai-form">
+      <input 
+        id="aliRfqAiInput" 
+        type="text" 
+        placeholder="Describe your product..." 
+        autocomplete="off"
+        aria-label="Product description"
+      />
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="ali-rfq-ai-footer">
+      <button type="button" id="aliRfqAiSkip" class="btn btn-outline">Use Quick Form</button>
+      <button type="button" id="aliRfqAiGenerate" class="btn btn-primary" style="display: none;">
+        Generate & Review RFQ
+      </button>
+    </div>
+  </div>
+</aside>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="ali-section-head">
+      <h2>Popular Sourcing Regions</h2>
+      <a href="pages/suppliers.html">Explore all regions</a>
+    </div>
+    <div class="ali-supplier-grid">
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Mumbai sourcing" />
+        <div>
+          <h4>Western India Clusters</h4>
+          <p>Textiles, chemicals, machinery, and export-oriented private label programs.</p>
+          <span>Surat · Mumbai · Pune</span>
+          <a class="btn btn-outline" href="pages/suppliers.html?market=India">Browse Suppliers</a>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="US sourcing" />
+        <div>
+          <h4>US Domestic Manufacturing</h4>
+          <p>Fast replenishment programs for regulated categories and short lead-time demand.</p>
+          <span>Charlotte · Cleveland · San Diego</span>
+          <a class="btn btn-outline" href="pages/suppliers.html?market=United%20States">Browse Suppliers</a>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Logistics" />
+        <div>
+          <h4>Cross-Border Trade Lanes</h4>
+          <p>Unified procurement with milestone tracking for production, customs, and delivery.</p>
+          <span>FOB · CIF · DDP lanes supported</span>
+          <a class="btn btn-outline" href="pages/client-dashboard.html">View Workflow</a>
+        </div>
+      </article>
+      <article class="ali-supplier-card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Analytics" />
+        <div>
+          <h4>Data-Driven Buying</h4>
+          <p>Track conversion, savings, risk, and supplier performance in one dashboard.</p>
+          <span>Buyer and supplier analytics views</span>
+          <a class="btn btn-outline" href="pages/ai-agent.html">Open AI Assistant</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ali-why-grid">
+    <div>
+      <h2>Built for B2B Buyers, Not Generic E-commerce</h2>
+      <ul class="ali-why-list">
+        <li><i class="fas fa-circle-check"></i> Multi-supplier product discovery with negotiation-first workflows</li>
+        <li><i class="fas fa-circle-check"></i> RFQ cart to bundle multiple products into one commercial thread</li>
+        <li><i class="fas fa-circle-check"></i> Supplier catalog management with image compression and validation</li>
+        <li><i class="fas fa-circle-check"></i> Order milestone tracking and audit trail until final delivery</li>
+      </ul>
+      <a href="pages/register.html?role=client" class="btn btn-primary">Start Sourcing</a>
+    </div>
+    <div class="ali-why-cards">
+      <div><strong>RFQ + Negotiation</strong><span>End-to-end commercial workflow</span></div>
+      <div><strong>Supplier Catalogs</strong><span>Product-level buying decisions</span></div>
+      <div><strong>Fulfillment Tracker</strong><span>Production to delivery visibility</span></div>
+      <div><strong>Analytics Layer</strong><span>Conversion, savings, and risk insights</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer ali-home-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img class="brand-logo" src="assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" />
+          <span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span>
+        </div>
+        <p>The leading AI-powered platform connecting buyers with verified suppliers across India and the United States.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>For US Buyers</h5>
+        <ul>
+          <li><a href="pages/suppliers.html">Find Suppliers</a></li>
+          <li><a href="pages/ai-agent.html">AI Sourcing Agent</a></li>
+          <li><a href="#">Request for Quote</a></li>
+          <li><a href="#">Quality Inspection</a></li>
+          <li><a href="#">Compliance Tracker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>For Suppliers</h5>
+        <ul>
+          <li><a href="pages/register.html?role=supplier">List Your Business (US or India)</a></li>
+          <li><a href="#">Supplier Dashboard</a></li>
+          <li><a href="#">Certification Help</a></li>
+          <li><a href="#">Export Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizTrans GlobalTrading LLC. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      <p class="footer-offices">🇺🇸 Dallas, USA &nbsp;|&nbsp; 🇮🇳 Bangalore, India &nbsp;|&nbsp; 🇮🇳 Coimbatore, India &nbsp;|&nbsp; 🇮🇳 Chennai, India</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

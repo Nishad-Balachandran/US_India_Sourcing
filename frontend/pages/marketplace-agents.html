@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Agent Hub | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body data-autonomous-page="marketplace">
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="autonomous-procurement.html" class="active">Autonomous Agents</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="page-hero autonomous-hero autonomous-hero-market">
+    <div class="container">
+      <div class="page-hero-card">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <a href="autonomous-procurement.html">Autonomous Agents</a> <i class="fas fa-chevron-right"></i> <span>Marketplace Hub</span></div>
+          <h1>Marketplace Agent Hub</h1>
+          <p>Select an adapter archetype and run marketplace-aware policies for supplier discovery, risk filters, and negotiation readiness.</p>
+          <div class="split-row" style="margin-top:16px;">
+            <div>
+              <label class="form-label" for="adapterStyleSelect">Adapter style</label>
+              <select id="adapterStyleSelect" class="select">
+                <option value="all">All adapter styles</option>
+                <option value="conversational">Conversational intelligence</option>
+                <option value="catalog">Catalog-depth sourcing</option>
+                <option value="factory">Factory discovery</option>
+                <option value="tailspend">Tail-spend optimization</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="adapterRegionSelect">Target region</label>
+              <select id="adapterRegionSelect" class="select">
+                <option value="all">US + India + Global</option>
+                <option value="india">India</option>
+                <option value="us">United States</option>
+                <option value="global">Global</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Adapter Command Center</h2>
+            <p class="form-note">Use this matrix to map marketplace style, strengths, and orchestration role.</p>
+          </div>
+        </div>
+        <div id="adapterCommandGrid" class="autonomous-adapter-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" style="padding-top:20px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Policy Packs</h2>
+            <p class="form-note">Reusable governance packs for autonomous procurement agent runs.</p>
+          </div>
+        </div>
+        <div id="policyPackGrid" class="autonomous-policy-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+<script src="../js/autonomous-agents.js"></script>
+</body>
+</html>

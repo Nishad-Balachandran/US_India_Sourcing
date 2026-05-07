@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="section">
+    <div class="container auth-grid">
+      <aside class="auth-side">
+        <span class="section-tag" style="background:rgba(255,255,255,0.12); color:#ffd166;">Secure Access</span>
+        <h2>Log in to your trade workspace</h2>
+        <p>Manage RFQs, supplier conversations, compliance, and AI-assisted sourcing workflows from a single control center.</p>
+        <ul>
+          <li><i class="fas fa-circle-check"></i><span>Access buyer and supplier dashboards with saved RFQs and quote history.</span></li>
+          <li><i class="fas fa-circle-check"></i><span>Use HUHU AI to shortlist suppliers based on category, budget, and certification needs.</span></li>
+          <li><i class="fas fa-circle-check"></i><span>Review shipment milestones, inspection reports, and payment release status.</span></li>
+        </ul>
+        <div class="quick-links">
+          <span class="quick-chip">24/7 AI agent</span>
+          <span class="quick-chip">Escrow-ready payments</span>
+          <span class="quick-chip">US import workflows</span>
+        </div>
+      </aside>
+      <section class="auth-card">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Login</span></div>
+        <h2>Welcome back</h2>
+        <p class="form-note">Use one of the demo accounts below or enter your own credentials. The role decides which dashboard opens after sign-in.</p>
+        <form id="loginForm" class="auth-form">
+          <div>
+            <label class="auth-label">Sign in as</label>
+            <input type="hidden" id="loginRole" name="role" value="client" />
+            <div class="radio-grid" id="loginRoleSelector">
+              <div class="radio-card login-role-card active" data-role="client">
+                <strong>Buyer</strong>
+                <p class="form-note">Create RFQs, negotiate quotes, and place orders.</p>
+              </div>
+              <div class="radio-card login-role-card" data-role="supplier">
+                <strong>Supplier</strong>
+                <p class="form-note">Respond to buyer requests and manage offers.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label">Country</label>
+            <input type="hidden" id="loginCountry" name="country" value="United States" />
+            <div class="radio-grid" id="loginCountrySelector">
+              <div class="radio-card login-country-card active" data-country="United States">
+                <strong>🇺🇸 United States</strong>
+                <p class="form-note">Sourcing from or selling to the US market.</p>
+              </div>
+              <div class="radio-card login-country-card" data-country="India">
+                <strong>🇮🇳 India</strong>
+                <p class="form-note">Sourcing from or selling to the India market.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="auth-label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" placeholder="name@company.com" value="buyer@biztransglobaltrading.com" required />
+          </div>
+          <div>
+            <label class="auth-label" for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" placeholder="Enter your password" value="Demo@123" required />
+          </div>
+          <div class="helper-row">
+            <label><input type="checkbox" checked /> Keep me signed in</label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Log In</button>
+            <a href="register.html" class="btn btn-outline btn-lg">Create Account</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

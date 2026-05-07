@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplier Dashboard | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Switch Account</a>
+      <a href="../index.html" class="btn btn-primary">Home</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="section" style="padding-top:40px;">
+    <div class="container dashboard-grid">
+      <aside class="dashboard-sidebar">
+        <div class="dashboard-panel">
+          <div class="badge" style="background:rgba(255,255,255,0.12); color:#fff;">Supplier Workspace</div>
+          <h3 style="margin-top:14px;">Welcome, <span id="supplierUserName">Supplier</span></h3>
+          <p style="color:rgba(255,255,255,0.72);">Track buyer demand, quote response performance, and readiness for export programs.</p>
+          <ul class="sidebar-menu">
+            <li><a class="active" href="#"><i class="fas fa-chart-pie"></i> Overview</a></li>
+            <li><a href="#"><i class="fas fa-envelope-open-text"></i> Buyer inquiries</a></li>
+            <li><a href="negotiate-order.html?role=supplier"><i class="fas fa-file-invoice-dollar"></i> Quotes</a></li>
+            <li><a href="#"><i class="fas fa-certificate"></i> Certifications</a></li>
+            <li><a href="#"><i class="fas fa-warehouse"></i> Capacity</a></li>
+            <li><a href="ai-agent.html"><i class="fas fa-robot"></i> HUHU AI</a></li>
+          </ul>
+        </div>
+      </aside>
+      <section class="dashboard-main">
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Supplier overview</h3>
+              <p>Measure lead quality, turnaround time, and compliance readiness from one control surface.</p>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-primary" href="register.html?role=supplier">Update profile</a>
+              <a class="btn btn-outline" id="supplierExportAnalytics" href="#">Export CSV</a>
+            </div>
+          </div>
+          <div id="supplierKpis" class="kpi-grid"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Recent buyer inquiries</h3>
+              <p>Illustrative supplier-side pipeline showing how buyer demand could be surfaced.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Buyer</th>
+                  <th>Requirement</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="supplierInquiryBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Product catalog manager</h3>
+              <p>Publish products for buyer discovery, then negotiate commercial terms from marketplace demand.</p>
+            </div>
+          </div>
+          <form id="supplierProductForm" class="form-layout" style="margin-bottom:16px;">
+            <input type="hidden" id="supplierProductId" name="productId" value="" />
+            <div class="split-row">
+              <div>
+                <label class="form-label" for="supplierProductName">Product name</label>
+                <input id="supplierProductName" name="name" class="input" type="text" required />
+              </div>
+              <div>
+                <label class="form-label" for="supplierProductCategory">Category</label>
+                <input id="supplierProductCategory" name="category" class="input" type="text" required />
+              </div>
+            </div>
+            <div class="split-row">
+              <div>
+                <label class="form-label" for="supplierProductPrice">Price</label>
+                <input id="supplierProductPrice" name="price" class="input" type="text" placeholder="$8.90/unit" required />
+              </div>
+              <div>
+                <label class="form-label" for="supplierProductMoq">MOQ</label>
+                <input id="supplierProductMoq" name="moq" class="input" type="text" placeholder="2,000 units" required />
+              </div>
+            </div>
+            <div class="split-row">
+              <div>
+                <label class="form-label" for="supplierProductLead">Lead time</label>
+                <input id="supplierProductLead" name="leadTime" class="input" type="text" placeholder="14 days" required />
+              </div>
+              <div>
+                <label class="form-label" for="supplierProductImage">Image URL</label>
+                <input id="supplierProductImage" name="image" class="input" type="url" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="split-row">
+              <div>
+                <label class="form-label" for="supplierProductImageFile">Upload image</label>
+                <input id="supplierProductImageFile" class="input" type="file" accept="image/png,image/jpeg,image/webp" />
+                <p class="form-note">Upload JPG/PNG/WebP. Uploaded image overrides URL for this product.</p>
+              </div>
+              <div>
+                <label class="form-label">Image preview</label>
+                <div id="supplierProductImagePreview" class="supplier-image-preview">No image selected</div>
+                <p id="supplierProductImageSize" class="form-note supplier-image-size">No image selected</p>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="supplierProductDescription">Description</label>
+              <textarea id="supplierProductDescription" name="description" class="textarea" rows="3"></textarea>
+            </div>
+            <p id="supplierProductValidation" class="form-note supplier-validation-note" hidden></p>
+            <div class="directory-actions">
+              <button type="submit" class="btn btn-primary" id="supplierProductSubmit">Publish Product</button>
+              <button type="button" class="btn btn-outline" id="supplierProductReset">Reset</button>
+            </div>
+          </form>
+          <div id="supplierProductList" class="market-product-grid"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Execution milestones</h3>
+              <p>Suppliers can acknowledge production, quality, booking, and shipping milestones directly from this workspace.</p>
+            </div>
+          </div>
+          <div id="supplierOrderTracker" class="tracker-grid"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Supplier analytics</h3>
+              <p>Monitor quote response load and execution readiness with lightweight operational charts.</p>
+            </div>
+          </div>
+          <div id="supplierAnalyticsGrid" class="analytics-grid"></div>
+          <div class="analytics-visuals" style="margin-top:20px;">
+            <div class="panel-card">
+              <h3>Quote conversion</h3>
+              <div id="supplierQuoteChart" class="chart-stack"></div>
+            </div>
+            <div class="panel-card">
+              <h3>Execution stages</h3>
+              <div id="supplierExecutionChart" class="chart-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

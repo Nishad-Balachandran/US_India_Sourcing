@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplier Directory | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html" class="active">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell supplier-marketplace-shell">
+  <section class="ali-hero supplier-ali-hero">
+    <div class="container">
+      <div class="ali-hero-inner">
+        <div class="ali-hero-copy">
+          <span class="ali-tag">Global B2B Marketplace</span>
+          <h1>Find products and suppliers for your next order</h1>
+          <p>Discover verified manufacturers from India and the United States, compare product offers, and move directly into structured negotiation workflows.</p>
+          <div class="ali-hero-quick">
+            <a href="#marketplaceProductsSection">Top products</a>
+            <a href="#supplierDirectory">Verified suppliers</a>
+            <a href="negotiate-order.html">Negotiation desk</a>
+          </div>
+        </div>
+        <div class="ali-rfq-card">
+          <h3>Source with confidence</h3>
+          <p>Search-first experience inspired by large B2B marketplaces, plus built-in RFQ and negotiation workflow.</p>
+          <form id="supplierQuickSearch" class="ali-rfq-form">
+            <select id="supplierMarket" class="select market-dept" aria-label="Sourcing market">
+              <option value="">US + India</option>
+              <option value="India">India suppliers</option>
+              <option value="United States">US suppliers</option>
+            </select>
+            <select id="supplierDepartment" class="select market-dept" aria-label="Supplier department">
+              <option value="">All categories</option>
+              <option value="Textiles">Textiles</option>
+              <option value="Pharmaceuticals">Pharmaceuticals</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Auto">Auto Components</option>
+              <option value="Handicrafts">Handicrafts</option>
+            </select>
+            <input id="supplierKeyword" class="input market-search-input" type="text" placeholder="Search supplier name, category, product type or capability" />
+            <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ali-trust-strip supplier-trust-strip">
+    <div class="container">
+      <div class="ali-trust-inner">
+        <div><strong id="metricTotalSuppliers">0</strong><span>Verified suppliers</span></div>
+        <div><strong id="metricIndiaSuppliers">0</strong><span>India suppliers</span></div>
+        <div><strong id="metricUsSuppliers">0</strong><span>US suppliers</span></div>
+        <div><strong>72 hrs</strong><span>Avg RFQ response</span></div>
+        <div><strong>24/7</strong><span>Negotiation support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section supplier-market-section" style="padding-top:40px;">
+    <div class="container directory-grid">
+      <aside class="filter-panel">
+        <div class="panel-card">
+          <h3>Filter suppliers</h3>
+          <p class="form-note">Narrow your search with industry, location, and certification needs.</p>
+          <form id="supplierFilterForm">
+            <div class="filter-group">
+              <label for="market">Sourcing market</label>
+              <select class="select" id="market" name="market">
+                <option value="">US + India</option>
+                <option value="India">India suppliers</option>
+                <option value="United States">US suppliers</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="industry">Industry</label>
+              <select class="select" id="industry" name="industry">
+                <option value="">All industries</option>
+                <option value="Textiles">Textiles & Apparel</option>
+                <option value="Pharmaceuticals">Pharmaceuticals</option>
+                <option value="Agriculture">Agriculture & Food</option>
+                <option value="Auto">Auto Components</option>
+                <option value="Handicrafts">Handicrafts & Decor</option>
+                <option value="Jewellery">Jewellery & Gems</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="city">City / Region</label>
+              <input class="input" id="city" name="city" type="text" placeholder="Surat, Pune, Jaipur..." />
+            </div>
+            <div class="filter-group">
+              <label for="certification">Certification</label>
+              <input class="input" id="certification" name="certification" type="text" placeholder="FDA, ISO, GOTS..." />
+            </div>
+            <div class="filter-group">
+              <button class="btn btn-primary" type="submit">Apply Filters</button>
+            </div>
+          </form>
+          <div class="quick-links">
+            <span class="quick-chip">Private label</span>
+            <span class="quick-chip">Low MOQ</span>
+            <span class="quick-chip">FDA-ready</span>
+            <span class="quick-chip">Inspection support</span>
+          </div>
+        </div>
+      </aside>
+      <section>
+        <div class="panel-card" id="marketplaceProductsSection" style="margin-bottom:20px;">
+          <div class="directory-top">
+            <div>
+              <h3>Marketplace Products</h3>
+              <p class="form-note">Browse supplier product catalogs, shortlist SKUs, and launch negotiation directly from a product card.</p>
+            </div>
+            <a href="negotiate-order.html" class="btn btn-outline"><i class="fas fa-comments-dollar"></i> Open Negotiation Desk</a>
+          </div>
+          <div class="market-search-form" style="margin-top:14px;">
+            <input id="marketProductSearch" class="input market-search-input" type="text" placeholder="Search product name, supplier, or capability" />
+            <select id="marketProductCategory" class="select market-dept" aria-label="Product category">
+              <option value="">All categories</option>
+              <option value="Textiles">Textiles</option>
+              <option value="Pharmaceuticals">Pharmaceuticals</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Auto">Auto Components</option>
+              <option value="Handicrafts">Handicrafts</option>
+            </select>
+            <select id="marketProductMarket" class="select market-dept" aria-label="Product market">
+              <option value="">US + India</option>
+              <option value="India">India origin</option>
+              <option value="United States">US origin</option>
+            </select>
+            <select id="marketProductSupplier" class="select market-dept" aria-label="Product supplier">
+              <option value="">All suppliers</option>
+            </select>
+          </div>
+          <div class="ai-product-search" style="margin-top:12px;">
+            <div class="ai-product-search-row">
+              <input id="aiProductSearch" class="input market-search-input" type="text" placeholder="AI search: describe what you need (example: low MOQ organic cotton t-shirts)" aria-label="AI product search" />
+              <button id="aiProductSearchBtn" type="button" class="btn btn-primary"><i class="fas fa-wand-magic-sparkles"></i> AI Search</button>
+            </div>
+            <div class="ai-product-chip-row">
+              <button type="button" class="ai-search-chip" data-ai-query="FDA compliant supplements with low MOQ">FDA supplements</button>
+              <button type="button" class="ai-search-chip" data-ai-query="organic cotton apparel private label">Organic textiles</button>
+              <button type="button" class="ai-search-chip" data-ai-query="forged auto components CNC machining">Auto components</button>
+            </div>
+            <p id="aiProductSearchStatus" class="form-note ai-product-status">AI search is off. Type a request to rank product matches.</p>
+          </div>
+          <div class="market-cart-panel">
+            <div class="market-cart-head">
+              <h4>RFQ Cart</h4>
+              <span><strong id="marketplaceCartCount">0</strong> products · <strong id="marketplaceCartSuppliers">0</strong> suppliers</span>
+            </div>
+            <div id="marketplaceCartItems" class="market-cart-items">
+              <p class="form-note">No products added yet. Add items from product cards.</p>
+            </div>
+            <div class="directory-actions" style="margin-top:10px;">
+              <button id="startCartNegotiation" type="button" class="btn btn-primary">Start Bundled Negotiation</button>
+              <button id="clearCartNegotiation" type="button" class="btn btn-outline">Clear Cart</button>
+            </div>
+          </div>
+          <div id="marketplaceProducts" class="market-product-grid" style="margin-top:16px;"></div>
+        </div>
+        <div class="panel-card" style="margin-bottom:20px;">
+          <div class="directory-top">
+            <div>
+              <h3>Recommended suppliers</h3>
+              <p class="form-note">This directory combines marketplace discovery with sourcing-program detail for US domestic and India cross-border procurement.</p>
+            </div>
+            <a href="ai-agent.html" class="btn btn-outline"><i class="fas fa-robot"></i> Ask HUHU AI</a>
+          </div>
+          <div class="supplier-result-toolbar">
+            <p id="supplierResultSummary" class="form-note">Showing all suppliers</p>
+            <div class="supplier-sort-wrap">
+              <label for="supplierSort">Sort by</label>
+              <select id="supplierSort" class="select" aria-label="Sort suppliers">
+                <option value="relevance">Best match</option>
+                <option value="rating">Highest rated</option>
+                <option value="lead">Fastest lead time</option>
+                <option value="moq">Lowest MOQ</option>
+              </select>
+            </div>
+          </div>
+          <div class="market-tabs" style="margin-top:12px;">
+            <button type="button" class="market-tab active" data-market-tab="">All Suppliers</button>
+            <button type="button" class="market-tab" data-market-tab="India">India Suppliers</button>
+            <button type="button" class="market-tab" data-market-tab="United States">US Suppliers</button>
+          </div>
+        </div>
+        <div id="supplierDirectory" class="directory-list"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

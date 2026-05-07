@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="autonomous-procurement.html">Autonomous Agents</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-card">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Products</span></div>
+          <h1>Product catalog segmented by industry</h1>
+          <p>Browse all products listed by verified suppliers, grouped by industry segments so buyers can discover, compare, and launch RFQs faster.</p>
+          <div class="ali-hero-quick" style="margin-top: 14px;">
+            <a href="#segment-textiles-apparel">Textiles</a>
+            <a href="#segment-pharmaceuticals">Pharmaceuticals</a>
+            <a href="#segment-agriculture-food">Agriculture</a>
+            <a href="#segment-auto-components">Auto</a>
+            <a href="#segment-handicrafts-decor">Handicrafts</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div id="aiTopProductsPanel" class="panel-card" style="margin-bottom:14px;" hidden>
+        <div class="directory-top">
+          <div>
+            <h3 id="aiTopProductsTitle">Top AI Product Matches</h3>
+            <p id="aiTopProductsHint" class="form-note">Ranked by AI relevance from your search query.</p>
+          </div>
+        </div>
+        <div id="aiTopProducts" class="market-product-grid"></div>
+      </div>
+      <div class="directory-top" style="margin-bottom: 14px;">
+        <div>
+          <h3>All products by segment</h3>
+          <p class="form-note">Each segment includes supplier, MOQ, lead time, and rating for quick sourcing decisions.</p>
+        </div>
+        <a href="suppliers.html" class="btn btn-outline"><i class="fas fa-magnifying-glass"></i> View Suppliers</a>
+      </div>
+      <div id="productSegments" class="directory-list">
+        <div class="panel-card">
+          <h3>Loading product catalog...</h3>
+          <p>Please wait while we fetch products and group them by industry segment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

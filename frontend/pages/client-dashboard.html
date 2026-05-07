@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Switch Account</a>
+      <a href="../index.html" class="btn btn-primary">Home</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="section" style="padding-top:40px;">
+    <div class="container dashboard-grid">
+      <aside class="dashboard-sidebar">
+        <div class="dashboard-panel">
+          <div class="badge" style="background:rgba(255,255,255,0.12); color:#fff;">Buyer Workspace</div>
+          <h3 style="margin-top:14px;">Welcome, <span id="dashboardUserName">Buyer</span></h3>
+          <p style="color:rgba(255,255,255,0.72);">Manage sourcing programs, supplier pipelines, quality reviews, and shipment milestones.</p>
+          <ul class="sidebar-menu">
+            <li><a class="active" href="#"><i class="fas fa-chart-pie"></i> Overview</a></li>
+            <li><a href="suppliers.html"><i class="fas fa-magnifying-glass"></i> Supplier search</a></li>
+            <li><a href="ai-agent.html"><i class="fas fa-robot"></i> HUHU AI</a></li>
+            <li><a href="negotiate-order.html"><i class="fas fa-file-contract"></i> RFQs</a></li>
+            <li><a href="negotiate-order.html"><i class="fas fa-box"></i> Orders</a></li>
+            <li><a href="#"><i class="fas fa-shield-heart"></i> Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+      <section class="dashboard-main">
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Buyer control tower</h3>
+              <p>Run the sourcing lifecycle end-to-end: AI discovery, RFQ creation, negotiation, order conversion, fulfillment tracking, and reporting.</p>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-primary" href="ai-agent.html">Launch HUHU AI</a>
+              <a class="btn btn-outline" href="suppliers.html">Browse suppliers</a>
+              <a class="btn btn-outline" href="negotiate-order.html?role=client">Open workflow</a>
+            </div>
+          </div>
+          <div id="buyerWorkflowOverview" class="workflow-strip" style="margin:18px 0 24px;"></div>
+          <div id="clientKpis" class="kpi-grid"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Sourcing funnel</h3>
+              <p>Visibility from HUHU AI recommendations through RFQs, negotiations, and confirmed orders.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Volume</th>
+                  <th>Conversion</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="clientFunnelBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Active orders and fulfillment</h3>
+              <p>Commercial and operational monitoring in one place, including ETA and milestone status.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Supplier</th>
+                  <th>Program</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                  <th>ETA</th>
+                </tr>
+              </thead>
+              <tbody id="clientOrdersBody"></tbody>
+            </table>
+          </div>
+          <div id="clientShipmentTracker" class="tracker-grid" style="margin-top:20px;"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="directory-top">
+            <div>
+              <h3>Reporting and analytics</h3>
+              <p>Analytics aligned to procurement operating standards: cycle time, supplier mix, on-time performance, and risk watchpoints.</p>
+            </div>
+            <div class="inline-actions">
+              <a class="btn btn-outline" id="clientExportAnalytics" href="#">Export CSV</a>
+            </div>
+          </div>
+          <div id="clientAnalyticsGrid" class="analytics-grid"></div>
+          <div class="analytics-visuals" style="margin-top:20px;">
+            <div class="panel-card">
+              <h3>Sourcing funnel</h3>
+              <div id="clientFunnelChart" class="chart-stack"></div>
+            </div>
+            <div class="panel-card">
+              <h3>Supplier market mix</h3>
+              <div id="clientMarketMixChart" class="chart-donut-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="section">
+    <div class="container auth-grid">
+      <aside class="auth-side">
+        <span class="section-tag" style="background:rgba(255,255,255,0.12); color:#ffd166;">Join The Network</span>
+        <h2>Open your US-India sourcing channel in minutes</h2>
+        <p>Create an account as a buyer or supplier in the US or India. The onboarding flow is designed to capture sourcing needs, compliance requirements, and operating capabilities.</p>
+        <ul>
+          <li><i class="fas fa-circle-check"></i><span>Buyers get AI supplier matching, RFQ tools, shipment visibility, and savings analytics.</span></li>
+          <li><i class="fas fa-circle-check"></i><span>Suppliers get verified storefronts, buyer leads, quote management, and document readiness tracking.</span></li>
+          <li><i class="fas fa-circle-check"></i><span>Every account is built for cross-border sourcing, not generic marketplace browsing.</span></li>
+        </ul>
+      </aside>
+      <section class="form-card">
+        <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Create Account</span></div>
+        <h2>Create your account</h2>
+        <form id="registerForm" class="form-layout">
+          <input type="hidden" id="selectedRole" name="role" value="client" />
+          <div>
+            <label class="form-label">Choose account type</label>
+            <div class="radio-grid">
+              <div class="radio-card active" data-role="client">
+                <strong>US Buyer / Client</strong>
+                <p class="form-note">Find suppliers, issue RFQs, monitor quality and shipments.</p>
+              </div>
+              <div class="radio-card" data-role="supplier">
+                <strong>Supplier (US / India)</strong>
+                <p class="form-note">Showcase capabilities, receive buyer inquiries, and manage documents.</p>
+              </div>
+            </div>
+          </div>
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="fullName">Full name</label>
+              <input class="input" id="fullName" name="fullName" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label class="form-label" for="company">Company</label>
+              <input class="input" id="company" name="company" type="text" placeholder="Company name" required />
+            </div>
+          </div>
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="email">Business email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="name@company.com" required />
+            </div>
+            <div>
+              <label class="form-label" for="phone">Phone</label>
+              <input class="input" id="phone" name="phone" type="tel" placeholder="+1 or +91 number" required />
+            </div>
+          </div>
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="country">Country</label>
+              <select class="select" id="country" name="country">
+                <option value="United States">United States</option>
+                <option value="India">India</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="industry">Primary industry</label>
+              <select class="select" id="industry" name="industry">
+                <option value="Textiles & Apparel">Textiles & Apparel</option>
+                <option value="Pharmaceuticals">Pharmaceuticals</option>
+                <option value="Agriculture & Food">Agriculture & Food</option>
+                <option value="Auto Components">Auto Components</option>
+                <option value="Handicrafts & Decor">Handicrafts & Decor</option>
+                <option value="IT & Software">IT & Software</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="notes">What are you looking to do?</label>
+            <textarea class="textarea" id="notes" name="notes" rows="4" placeholder="Example: Need FDA-compliant gummy supplement supplier for 100,000 units per month."></textarea>
+          </div>
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" placeholder="Create password" required />
+            </div>
+            <div>
+              <label class="form-label" for="confirmPassword">Confirm password</label>
+              <input class="input" id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" required />
+            </div>
+          </div>
+          <label><input type="checkbox" required /> I agree to the platform terms, supplier verification checks, and cross-border trade compliance workflow.</label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Create Account</button>
+            <a href="login.html" class="btn btn-outline btn-lg">Already have an account?</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

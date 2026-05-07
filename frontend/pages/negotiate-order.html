@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negotiate & Order | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+      <li><a href="negotiate-order.html" class="active">Negotiate & Order</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Switch Account</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div class="page-hero-card" style="margin-bottom:20px;">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Negotiate & Order</span></div>
+          <h1>Buyer workflow: RFQ, negotiation, order placement, and fulfillment</h1>
+          <p id="negRoleDescription">Create an RFQ, negotiate price and lead time, convert accepted quotes into orders, and monitor fulfillment milestones until delivery.</p>
+          <div class="neg-meta-row" style="margin-top:12px;">
+            <span class="neg-status-pill" id="negRoleBadge">Buyer Mode</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="buyerWorkflowRail" class="workflow-strip" style="margin-bottom:20px;"></div>
+      <div class="panel-card" style="margin-bottom:20px;">
+        <div class="directory-top">
+          <div>
+            <h3>Lifecycle Control Tower</h3>
+            <p class="form-note">Track the full trade cycle from onboarding and verification through completion and reorder readiness.</p>
+          </div>
+        </div>
+        <div id="tradeLifecycleBoard" class="lifecycle-board"></div>
+      </div>
+      <div id="rfqDraftBanner"></div>
+
+      <div class="negotiate-grid">
+        <aside class="panel-card" id="negCreatePanel">
+          <h3>Create RFQ</h3>
+          <p class="form-note" id="negCreateHelp">Define the item, quantity, commercial target, and supplier shortlist before the negotiation thread starts.</p>
+          <form id="negotiationForm" class="form-layout">
+            <div>
+              <label class="form-label" for="negBuyer">Buyer name</label>
+              <input id="negBuyer" name="buyer" class="input" type="text" placeholder="NutraLife USA" required />
+            </div>
+            <div>
+              <label class="form-label" for="negSupplier">Supplier</label>
+              <select id="negSupplier" name="supplierId" class="select" required></select>
+            </div>
+            <div class="split-row">
+              <div>
+                <label class="form-label" for="negProduct">Product</label>
+                <input id="negProduct" name="product" class="input" type="text" placeholder="Private Label Gummies" required />
+              </div>
+              <div>
+                <label class="form-label" for="negQuantity">Quantity</label>
+                <input id="negQuantity" name="quantity" class="input" type="text" placeholder="25,000 units" required />
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="negPrice">Target price</label>
+              <input id="negPrice" name="targetPrice" class="input" type="text" placeholder="$0.18/unit" required />
+            </div>
+            <div>
+              <label class="form-label" for="negNotes">Initial message</label>
+              <textarea id="negNotes" name="notes" class="textarea" rows="3" placeholder="Need cGMP docs and 3rd-party testing details."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Negotiation</button>
+          </form>
+        </aside>
+
+        <section class="negotiate-main">
+          <div class="panel-card" style="margin-bottom:20px;">
+            <div class="directory-top">
+              <div>
+                <h3>Active negotiations</h3>
+                <p class="form-note">Select a thread to send counter-offers or accept and place order.</p>
+              </div>
+            </div>
+            <div id="negotiationList" class="negotiation-list"></div>
+          </div>
+
+          <div class="panel-card" id="negotiationDetail">
+            <h3>Negotiation details</h3>
+            <p class="form-note">Choose a negotiation from the list to continue.</p>
+          </div>
+
+          <div class="panel-card" id="aiDealCopilotPanel" style="margin-top:20px;">
+            <div class="directory-top">
+              <div>
+                <h3>AI Deal Copilot</h3>
+                <p class="form-note">Auto-generates counter-offer, compliance checklist, and risk/fraud watch for the active negotiation.</p>
+              </div>
+              <button id="runAiDealCopilot" type="button" class="btn btn-outline">Refresh AI Insights</button>
+            </div>
+            <div class="trade-ops-grid" style="margin-top:10px;">
+              <article class="trade-ops-card">
+                <h4><i class="fas fa-comment-dollar"></i> Counter-Offer Suggestion</h4>
+                <div id="aiCounterSuggestion" class="trade-ops-list"><p class="form-note">Select a negotiation to view AI recommendations.</p></div>
+              </article>
+              <article class="trade-ops-card">
+                <h4><i class="fas fa-file-circle-check"></i> Document Checklist</h4>
+                <div id="aiDocChecklist" class="trade-ops-list"><p class="form-note">AI will suggest required trade documents.</p></div>
+              </article>
+              <article class="trade-ops-card">
+                <h4><i class="fas fa-triangle-exclamation"></i> Risk & Fraud Flags</h4>
+                <div id="aiRiskFlags" class="trade-ops-list"><p class="form-note">Risk signals will appear here after AI analysis.</p></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:20px;">
+            <h3>Orders created from accepted negotiations</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Supplier</th>
+                    <th>Buyer</th>
+                    <th>Product</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="orderTableBody"></tbody>
+              </table>
+            </div>
+            <div id="orderTrackerGrid" class="tracker-grid" style="margin-top:20px;"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="trade-ops-workbench" style="margin-top:22px;">
+        <div class="panel-card">
+          <div class="directory-top">
+            <div>
+              <h3>Trade Operations Workbench</h3>
+              <p class="form-note">Manage verification, documents, escrow controls, disputes, and post-order reviews from one workflow console.</p>
+            </div>
+            <span id="opsOrderTag" class="badge">Select an order</span>
+          </div>
+          <div class="trade-ops-grid">
+            <article class="trade-ops-card">
+              <h4><i class="fas fa-shield-check"></i> Supplier Verification</h4>
+              <div id="verificationRecords" class="trade-ops-list"></div>
+            </article>
+            <article class="trade-ops-card">
+              <h4><i class="fas fa-file-lines"></i> Export Documents</h4>
+              <div id="documentRecords" class="trade-ops-list"></div>
+              <form id="documentUploadForm" class="trade-ops-form">
+                <input id="documentName" class="input" type="text" placeholder="Document name" />
+                <select id="documentType" class="select" aria-label="Document type">
+                  <option value="Invoice">Invoice</option>
+                  <option value="Packing List">Packing List</option>
+                  <option value="BL/AWB">BL/AWB</option>
+                  <option value="Certificate">Certificate</option>
+                </select>
+                <button type="submit" class="btn btn-outline">Add Document</button>
+              </form>
+            </article>
+            <article class="trade-ops-card">
+              <h4><i class="fas fa-money-bill-wave"></i> Escrow Milestones</h4>
+              <div id="escrowMilestones" class="trade-ops-list"></div>
+            </article>
+            <article class="trade-ops-card">
+              <h4><i class="fas fa-scale-balanced"></i> Disputes & Reviews</h4>
+              <div id="disputeRecords" class="trade-ops-list"></div>
+              <form id="disputeCreateForm" class="trade-ops-form">
+                <select id="disputeType" class="select" aria-label="Dispute issue type">
+                  <option value="Quality">Quality</option>
+                  <option value="Delay">Delay</option>
+                  <option value="Payment">Payment</option>
+                  <option value="Documentation">Documentation</option>
+                </select>
+                <input id="disputeSummary" class="input" type="text" placeholder="Describe issue" />
+                <button type="submit" class="btn btn-outline">Raise Dispute</button>
+              </form>
+              <form id="reviewCreateForm" class="trade-ops-form">
+                <select id="reviewRating" class="select" aria-label="Review rating">
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+                <input id="reviewComment" class="input" type="text" placeholder="Review comment" />
+                <button type="submit" class="btn btn-primary">Publish Review</button>
+              </form>
+              <div id="reviewRecords" class="trade-ops-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

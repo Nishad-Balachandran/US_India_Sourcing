@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Procurement Agents | BizTrans GlobalTrading LLC</title>
+  <link rel="icon" type="image/jpeg" href="../assets/biztrans-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body data-autonomous-page="overview">
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/biztrans-logo.jpg" alt="BizTrans GlobalTrading LLC logo" /><span class="brand-text">BizTrans <strong>GlobalTrading LLC</strong></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="suppliers.html">Suppliers</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="autonomous-procurement.html" class="active">Autonomous Agents</a></li>
+      <li><a href="ai-agent.html">AI Agent</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<main class="page-shell">
+  <section class="page-hero autonomous-hero">
+    <div class="container">
+      <div class="page-hero-card">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Autonomous Procurement Agents</span></div>
+          <h1>Deploy autonomous sourcing and marketplace agents for always-on procurement</h1>
+          <p>Run event-driven agents that discover suppliers, benchmark marketplaces, score risks, and convert buying intent into RFQ-ready sourcing lanes.</p>
+          <div class="workflow-callout">
+            <span><strong>1.</strong> Detect demand signal</span>
+            <span><strong>2.</strong> Scout marketplaces</span>
+            <span><strong>3.</strong> Launch qualified RFQ</span>
+          </div>
+          <div class="autonomous-hero-actions">
+            <a class="btn btn-primary" href="marketplace-agents.html"><i class="fas fa-diagram-project"></i> Open Marketplace Agent Hub</a>
+            <a class="btn btn-outline" href="ai-agent.html"><i class="fas fa-robot"></i> Run HUHU AI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      <div class="autonomous-kpi-strip">
+        <article><span>Agent cycle time</span><strong>&lt; 3 min</strong><p>Signal to shortlist with scoring and category fit.</p></article>
+        <article><span>Marketplace coverage</span><strong>5 adapters</strong><p>Cross-market scanning across domestic and global sources.</p></article>
+        <article><span>Auto-RFQ conversion</span><strong>Policy-driven</strong><p>Only promote lanes that pass risk and compliance checks.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" style="padding-top:20px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Autonomous Sourcing Modules</h2>
+            <p class="form-note">Composable modules you can orchestrate in sequence or event-based triggers.</p>
+          </div>
+        </div>
+        <div id="sourceAgentModules" class="autonomous-module-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Autonomous Execution Console</h2>
+            <p class="form-note">Turn a demand signal into a qualified RFQ package with routing, risk gates, and execution-ready milestones.</p>
+          </div>
+        </div>
+        <form id="autonomousExecutionForm" class="form-layout" style="margin-top:10px;">
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="executionSignalSource">Signal source</label>
+              <select id="executionSignalSource" class="select">
+                <option value="Buyer trigger">Buyer trigger</option>
+                <option value="Chat intake">Chat intake</option>
+                <option value="Planning system">Planning system</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="executionIndustry">Industry</label>
+              <select id="executionIndustry" class="select">
+                <option value="">Auto-detect</option>
+                <option value="Textiles & Apparel">Textiles & Apparel</option>
+                <option value="Pharmaceuticals">Pharmaceuticals</option>
+                <option value="Agriculture & Food">Agriculture & Food</option>
+                <option value="Auto Components">Auto Components</option>
+                <option value="Handicrafts & Decor">Handicrafts & Decor</option>
+              </select>
+            </div>
+          </div>
+          <div class="split-row">
+            <div>
+              <label class="form-label" for="executionQuantity">Quantity</label>
+              <input id="executionQuantity" class="input" type="text" placeholder="100 units" />
+            </div>
+            <div>
+              <label class="form-label" for="executionBudget">Budget / quote target</label>
+              <input id="executionBudget" class="input" type="text" placeholder="$100/unit or $25K-$100K" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="executionPrompt">Demand signal</label>
+            <textarea id="executionPrompt" class="textarea" rows="4" placeholder="Example: Need hydraulic pumps for tractors, 100 units, compare India and US suppliers, require IATF 16949 and inspection before shipment."></textarea>
+          </div>
+          <div class="form-actions">
+            <button id="runExecutionPlaybookBtn" class="btn btn-primary" type="submit"><i class="fas fa-play"></i> Run Agentic Execution Playbook</button>
+            <button id="promoteExecutionRfqBtn" class="btn btn-outline" type="button" disabled><i class="fas fa-file-signature"></i> Promote To RFQ Workflow</button>
+          </div>
+        </form>
+
+        <div id="executionStepBoard" class="execution-step-board"></div>
+        <div class="autonomous-execution-grid">
+          <article class="autonomous-output-card"><h4>1. Captured Intent</h4><div id="executionIntentOutput" class="autonomous-output-body">Run the console to capture a demand signal.</div></article>
+          <article class="autonomous-output-card"><h4>2. Routed Agents</h4><div id="executionRoutingOutput" class="autonomous-output-body">Routing decisions will appear here.</div></article>
+          <article class="autonomous-output-card"><h4>3. Supplier Aggregation & Risk</h4><div id="executionAggregationOutput" class="autonomous-output-body">Supplier lanes and compliance gates will appear here.</div></article>
+          <article class="autonomous-output-card"><h4>4. RFQ Autopilot Package</h4><div id="executionRfqOutput" class="autonomous-output-body">Negotiation strategy and escrow milestones will appear here.</div></article>
+          <article class="autonomous-output-card"><h4>5. Execution Promotion</h4><div id="executionPromotionOutput" class="autonomous-output-body">Execution workflow readiness will appear here.</div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Marketplace Agent Adapters</h2>
+            <p class="form-note">Reference patterns inspired by SourcingGPT.ai, IndiaMART, Global Sources, Find My Factory, and Fairmarkit.</p>
+          </div>
+        </div>
+        <div id="marketplaceAdapterGrid" class="autonomous-adapter-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" style="padding-top:20px;">
+    <div class="container">
+      <div class="panel-card">
+        <div class="directory-top">
+          <div>
+            <h2>Agentic Execution Playbook</h2>
+            <p class="form-note">Operational sequence from intent capture to escrow-backed order execution.</p>
+          </div>
+        </div>
+        <ol id="autonomousPlaybookTimeline" class="autonomous-playbook"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/main.js"></script>
+<script src="../js/autonomous-agents.js"></script>
+</body>
+</html>
