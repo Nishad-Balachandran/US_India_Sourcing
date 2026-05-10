@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id         String      @id @default(uuid())
+  name       String      @unique
+  email      String      @unique
+  plan       String      @default("starter")
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  apiKeys    ApiKey[]
+  workflows  WorkflowRun[]
+  deadLetterRuns DeadLetterRun[]
+}
+
+model ApiKey {
+  id          String   @id @default(uuid())
+  tenantId    String
+  name        String
+  keyHash     String   @unique
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  lastUsedAt  DateTime?
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+model WorkflowRun {
+  id          String   @id @default(uuid())
+  tenantId    String
+  buyerName   String
+  requestText String
+  status      String
+  resultJson  String?
+  error       String?
+  attempt     Int      @default(0)
+  maxAttempts Int      @default(3)
+  lastAttemptedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+}
+
+model DeadLetterRun {
+  id               String   @id @default(uuid())
+  tenantId         String
+  runId            String
+  buyerName        String
+  requestText      String
+  finalError       String
+  attemptsExhausted Int
+  createdAt        DateTime @default(now())
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+}

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: huhu-api
+  namespace: huhu-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: huhu-api
+  template:
+    metadata:
+      labels:
+        app: huhu-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/your-org/huhu-api:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: huhu-secrets
+                  key: DATABASE_URL

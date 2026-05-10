@@ -1,0 +1,238 @@
+Metadata-Version: 2.4
+Name: us-india-agentic-sourcing-platform
+Version: 0.1.0
+Summary: Trust-first, agentic AI B2B sourcing platform for USA-India trade
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: pydantic>=2.8.0
+Requires-Dist: sqlalchemy>=2.0.35
+Requires-Dist: redis>=5.2.0
+Requires-Dist: rq>=1.16.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.2.0; extra == "dev"
+Requires-Dist: httpx>=0.27.0; extra == "dev"
+
+# US-India Trust-First Agentic Sourcing Platform
+
+A production-style starter platform for **USA ↔ India B2B sourcing** with a **trust-first, end-to-end workflow** and **15 specialized AI agents**.
+
+## Why This Beats Directory-Only Marketplaces
+
+- Trust-first architecture: supplier risk, compliance, inspection, dispute, and document validation are first-class.
+- End-to-end orchestration: from buyer intent to reorder, not just supplier listing.
+- US-India specialization: landed-cost, import compliance, and shipment milestones focused on India export to US import.
+
+## Agentic Architecture (Best-Practice Pattern)
+
+- Orchestrator: central workflow coordinator across all agents.
+- Specialized agents: each agent owns one bounded business capability.
+- Shared trust graph: risk, compliance, and document checks influence all decisions.
+- Structured outputs: every stage emits typed models for downstream automation.
+- Human-in-the-loop points: risk escalation, dispute arbitration, and negotiation guardrails.
+
+### Implemented Agents
+
+1. AI Sourcing Copilot
+2. Autonomous Supplier Discovery Agent
+3. AI RFQ Agent
+4. Quote Comparison Agent
+5. Negotiation Agent
+6. Supplier Risk Agent
+7. Landed Cost Agent
+8. Compliance Agent
+9. Sample Order Agent
+10. Quality Inspection Agent
+11. Trade Document Agent
+12. Shipment Orchestration Agent
+13. Dispute Resolution Agent
+14. Reorder Agent
+15. Supplier Growth Agent
+
+## End-to-End Workflow
+
+1. Buyer intent parsing
+2. Requirement and compliance extraction
+3. Supplier discovery and ranking
+4. RFQ generation
+5. Quote normalization and recommendation
+6. Guardrailed negotiation
+7. Risk classification
+8. Landed cost calculation
+9. Compliance checklist generation
+10. Sample management
+11. Inspection checklist generation
+12. Trade document preparation and validation
+13. Shipment orchestration and alerts
+14. Dispute recommendation template
+15. Reorder and supplier growth suggestions
+
+## Project Structure
+
+- `src/app/main.py` FastAPI application
+- `src/app/api/routes.py` API routes
+- `src/app/core/models.py` Typed domain models
+- `src/app/core/scoring.py` Trust and ranking scores
+- `src/app/core/workflow.py` End-to-end orchestrator
+- `src/app/core/queue.py` Async execution (local/redis modes)
+- `src/app/agents/engine.py` 15 agents
+- `src/app/data/suppliers.py` Seed supplier dataset
+- `src/app/worker.py` Redis queue worker
+- `docker-compose.yml` Local Redis service
+
+## Run Locally
+
+```bash
+cd /Users/bponnusamy/Documents/AI/HUHU.ai
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+uvicorn app.main:app --reload --app-dir src
+```
+
+Optional database configuration:
+
+- By default the app uses SQLite at `sourcing_platform.db`
+- For PostgreSQL, set `SOURCING_DB_URL`, for example:
+
+```bash
+export SOURCING_DB_URL="postgresql+psycopg://user:password@localhost:5432/sourcing"
+```
+
+Async executor modes:
+
+- `WORKFLOW_EXECUTOR=local` uses daemon threads in the API process (default)
+- `WORKFLOW_EXECUTOR=redis` enqueues jobs to Redis + RQ worker
+
+Redis/RQ configuration:
+
+```bash
+export WORKFLOW_EXECUTOR="redis"
+export REDIS_URL="redis://localhost:6379/0"
+```
+
+Start Redis locally:
+
+```bash
+docker compose up -d redis
+```
+
+Start queue worker (required in redis mode):
+
+```bash
+python -m app.worker
+```
+
+Open API docs:
+
+- http://127.0.0.1:8000/docs
+
+## Example End-to-End API Call
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/workflow/end-to-end \
+  -H "Content-Type: application/json" \
+  -d '{
+    "buyer_name": "Dallas Retail Group",
+    "request_text": "I need 10,000 organic cotton tote bags delivered to Dallas in 45 days",
+    "destination_city": "Dallas",
+    "destination_country": "USA",
+    "target_delivery_days": 45,
+    "target_unit_price_usd": 2.10
+  }'
+```
+
+Async workflow call:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/workflow/end-to-end/async \
+  -H "Content-Type: application/json" \
+  -d '{
+    "buyer_name": "Dallas Retail Group",
+    "request_text": "I need 10,000 organic cotton tote bags delivered to Dallas in 45 days",
+    "destination_city": "Dallas",
+    "destination_country": "USA",
+    "target_delivery_days": 45,
+    "target_unit_price_usd": 2.10
+  }'
+```
+
+Track run status:
+
+```bash
+curl http://127.0.0.1:8000/api/v1/workflow/runs
+curl http://127.0.0.1:8000/api/v1/workflow/runs/<run_id>
+```
+
+Monitor failed jobs and retries:
+
+```bash
+curl http://127.0.0.1:8000/api/v1/workflow/dead-letter-queue
+```
+
+The async endpoint response includes executor metadata:
+
+```json
+{
+  "run_id": "<uuid>",
+  "status": "queued",
+  "executor_mode": "local|redis"
+}
+```
+
+## Production Features
+
+### Retry Policy
+
+- Max attempts per run: 3 (configurable)
+- Exponential backoff: 2^(attempt-1) seconds, capped at 300s
+- Attempt 1 failure: retry in 1 second
+- Attempt 2 failure: retry in 2 seconds
+- Attempt 3 failure: moved to dead-letter queue
+
+### Dead-Letter Queue
+
+- Persists jobs that exhaust all retries
+- Includes run_id, buyer_name, final error, and attempt count
+- Accessible via GET /api/v1/workflow/dead-letter-queue
+- Enables post-mortem analysis and manual intervention
+
+### Run Tracking Metadata
+
+Each run now tracks:
+- `attempt`: current attempt number
+- `max_attempts`: maximum retry limit
+- `last_attempted_at`: timestamp of last execution
+
+Example run response:
+
+```json
+{
+  "run_id": "uuid",
+  "buyer_name": "Dallas Retail Group",
+  "status": "completed|failed|retry_pending",
+  "attempt": 1,
+  "max_attempts": 3,
+  "last_attempted_at": "2026-05-08T22:48:00.570846",
+  "result": {...},
+  "error_message": null
+}
+```
+
+## Trust-First Controls
+
+- Supplier risk labels: Low, Medium, High, Needs Manual Review
+- Compliance blockers surfaced before order approval
+- Document inconsistency checks
+- Inspection checklist before shipment approval
+- Dispute recommendation with confidence and rationale
+
+## What To Build Next For Enterprise Scale
+
+- Real LLM adapters (GPT, Claude, Gemini) with prompt registry and evals
+- Event bus (Kafka/SQS) for long-running agent workflows
+- Retrieval layer (vector + graph) for supplier and trade memory
+- Policy engine (OPA/Cedar) for trust and approval policies
+- Multi-tenant auth, audit logs, and SOC2-ready controls
+- Integrations: ERP/TMS/WMS, customs brokers, freight forwarders, payment rails

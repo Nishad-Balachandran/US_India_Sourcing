@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: huhu-web
+  namespace: huhu-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: huhu-web
+  template:
+    metadata:
+      labels:
+        app: huhu-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/your-org/huhu-web:latest
+          ports:
+            - containerPort: 3000

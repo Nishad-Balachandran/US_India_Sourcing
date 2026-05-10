@@ -1,0 +1,20 @@
+{
+  "name": "huhu-ai-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @huhu/web run dev",
+    "dev:api": "npm --workspace @huhu/api run start:dev",
+    "build": "npm run build -ws",
+    "lint": "npm run lint -ws",
+    "typecheck": "npm run typecheck -ws",
+    "prisma:generate": "npm --workspace @huhu/api run prisma:generate",
+    "prisma:migrate": "npm --workspace @huhu/api run prisma:migrate",
+    "docker:up": "docker compose -f infra/docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infra/docker/docker-compose.yml down"
+  }
+}
