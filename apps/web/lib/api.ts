@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4100";
 const API_TIMEOUT_MS = Number(process.env.NEXT_PUBLIC_API_TIMEOUT_MS ?? 15000);
 
 function isJsonResponse(contentType: string | null) {

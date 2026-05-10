@@ -16,7 +16,7 @@ async function bootstrap() {
   });
   await app.register(import("@fastify/helmet"));
 
-  const port = Number(process.env.PORT ?? 4000);
+  const port = Number(process.env.PORT ?? 4100);
   await app.listen(port, "0.0.0.0");
   console.log(`API running on http://localhost:${port}`);
 }
